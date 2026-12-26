@@ -204,7 +204,7 @@
 				timerId=setInterval(()=>{
 					countdown--;
 					if(countdown<=0) clearInterval(timerId);
-					/* 
+					/*
 					console.debug(`countdown: ${countdown}/${parseInt(`${e.content};`.split(';')[0])} key:${timerId}`);
 					 */
 				}, 1000);
@@ -1103,7 +1103,7 @@
 										{
 											structure.push(document.createElement('li'));
 											structure[structure.length-1].style.listStyleType='none';
-	
+
 											{
 												structure.push(document.createElement('a'));
 												structure[structure.length-1].href=links[i].url;
@@ -1122,11 +1122,11 @@
 													structure[structure.length-2].appendChild(structure[structure.length-1]); /* a > text */
 													structure.pop();
 												}
-	
+
 												structure[structure.length-2].appendChild(structure[structure.length-1]); /* li > a */
 												structure.pop();
 											}
-	
+
 											structure[structure.length-2].appendChild(structure[structure.length-1]); /* ul > li */
 											structure.pop();
 										}
@@ -1467,11 +1467,11 @@
 									{
 										let publish_at=new Date(e.published_at);
 										e.duration_seconds=e.duration.split(/[hms]/).filter(Boolean).map((s, i) => i === 0 ? s : s.padStart(2, '0')).join(':').split(':').reduce((acc, time) => (acc * 60) + +time, 0);
-	
+
 										publish_at.setSeconds(publish_at.getSeconds()+e.duration_seconds);
 										e.end_published_at=publish_at;
 									}
-	
+
 									structure.push(document.createElement('td'));
 									structure[structure.length-1].dataset.videoId=e.id;
 									structure[structure.length-1].dataset.itemName='published_at';
@@ -1479,7 +1479,7 @@
 									structure[structure.length-1].innerText=`${new Date(e.published_at).toLocaleString()}`;
 									structure[structure.length-2].appendChild(structure[structure.length-1]); /* td > div */
 									structure.pop();
-	
+
 									structure.push(document.createElement('div'));
 									structure[structure.length-1].innerText=`${formatRelativeTime(new Date(e.end_published_at))}`;
 									structure[structure.length-2].appendChild(structure[structure.length-1]); /* td > div */
@@ -1527,13 +1527,13 @@
 									structure.pop();
 									structure[structure.length-2].appendChild(structure[structure.length-1]); /* td > ul */
 									structure.pop();
-	
+
 									structure[structure.length-2].appendChild(structure[structure.length-1]); /* tr > td */
 									structure.pop();
-	
+
 									structure[structure.length-2].appendChild(structure[structure.length-1]); /* tbody > tr */
 									structure.pop();
-	
+
 									{
 										Array.from(document.querySelectorAll('#errortext')).map(e=>e.remove());
 										let b=document.createElement('span');
